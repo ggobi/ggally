@@ -37,7 +37,7 @@ fix_data <- function(data) {
     data <- fortify_SharedData(data)
   }
 
-  if (
+  data <- if (
     (packageVersion("ggplot2") >= "4.0.0") &&
       inherits(data, "map")
   ) {
@@ -46,7 +46,6 @@ fix_data <- function(data) {
     fortify(data)
   }
 
-  data <- fortify(data)
   data <- as.data.frame(data)
 
   for (i in 1:dim(data)[2]) {
