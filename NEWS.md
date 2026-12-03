@@ -1,5 +1,8 @@
 # GGally (development version)
 
+* `fix_data()` uses the result of `map_data()` for map objects with ggplot2
+  4.0.0 or later and calls `fortify()` once for other inputs (#589).
+
 # GGally 2.5.0
 
 ## Lifecycle changes
