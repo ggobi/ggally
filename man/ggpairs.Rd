@@ -34,7 +34,8 @@ ggpairs(
 
 \item{mapping}{aesthetic mapping (besides \code{x} and \code{y}).  See \code{\link[ggplot2]{aes}()}.  If \code{mapping} is numeric, \code{columns} will be set to the \code{mapping} value and \code{mapping} will be set to \code{NULL}.}
 
-\item{columns}{which columns are used to make plots.  Defaults to all columns.}
+\item{columns}{A vector of column names or positive integer positions in
+\code{data}. Defaults to all columns.}
 
 \item{title, xlab, ylab}{title, x label, and y label for the graph}
 

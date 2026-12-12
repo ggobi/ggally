@@ -606,7 +606,8 @@ ggduo <- function(
 #' @seealso wrap v1_ggmatrix_theme
 #' @param data data set using.  Can have both numerical and categorical data.
 #' @param mapping aesthetic mapping (besides \code{x} and \code{y}).  See \code{\link[ggplot2]{aes}()}.  If \code{mapping} is numeric, \code{columns} will be set to the \code{mapping} value and \code{mapping} will be set to \code{NULL}.
-#' @param columns which columns are used to make plots.  Defaults to all columns.
+#' @param columns A vector of column names or positive integer positions in
+#'   `data`. Defaults to all columns.
 #' @param title,xlab,ylab title, x label, and y label for the graph
 #' @param upper see Details
 #' @param lower see Details
