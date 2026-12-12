@@ -209,6 +209,13 @@ pm <- ggpairs(
 )
 p_(pm)
 
+## Hide significance stars in correlation plots
+pm <- ggpairs(
+  mtcars[c("mpg", "wt")],
+  upper = list(continuous = wrap("cor", stars = FALSE))
+)
+p_(pm)
+
 ## Custom with/height of subplots
 pm <- ggpairs(tips, columns = c(2, 3, 5))
 p_(pm)
