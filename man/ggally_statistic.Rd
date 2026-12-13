@@ -29,7 +29,8 @@ ggally_statistic(
 
 \item{text_fn}{function that takes in \code{x} and \code{y} and returns a text string}
 
-\item{title}{title text to be displayed}
+\item{title}{title text to be displayed. Use \code{""} to omit the title and
+its separator.}
 
 \item{na.rm}{logical value which determines if \code{NA} values are removed. If \code{TRUE}, no warning message will be displayed.}
 

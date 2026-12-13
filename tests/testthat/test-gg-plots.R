@@ -186,6 +186,25 @@ test_that("cor stars are aligned", {
   )
 })
 
+test_that("an empty correlation title omits its separator", {
+  pairs <- ggpairs(
+    iris,
+    columns = 1:2,
+    upper = list(continuous = wrap("cor", title = "", stars = FALSE))
+  )
+  panel <- pairs[1, 2]
+  expect_identical(get("aes_params", envir = panel$layers[[1]])$label, "-0.118")
+
+  mapping <- ggplot2::aes(x = Sepal.Length, y = Petal.Width, color = Species)
+  grouped <- ggally_cor(iris, mapping, title = "")
+  expect_identical(get("aes_params", envir = grouped$layers[[1]])$label, "0.818***")
+  labels <- eval_data_col(grouped$layers[[2]]$data, grouped$layers[[2]]$mapping$label)
+  expect_equal(
+    as.character(labels),
+    c("    setosa: 0.278.  ", "versicolor: 0.546***", " virginica: 0.281*  ")
+  )
+})
+
 test_that("ggally_statistic handles factors", {
   simple_chisq <- function(x, y) {
     scales::number(chisq.test(x, y)$p.value, accuracy = .001)

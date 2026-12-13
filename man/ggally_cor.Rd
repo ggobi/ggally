@@ -52,7 +52,8 @@ ggally_cor(
 
 \item{align_percent}{relative align position of the text. When \code{justify_labels = 0.5}, this should not be needed to be set.}
 
-\item{title}{title text to be displayed}
+\item{title}{title text to be displayed. Use \code{""} to omit the title and
+its separator.}
 
 \item{na.rm}{logical value which determines if \code{NA} values are removed. If \code{TRUE}, no warning message will be displayed.}
 
