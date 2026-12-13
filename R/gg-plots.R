@@ -263,7 +263,8 @@ ggally_density <- function(data, mapping, ...) {
 #' @param align_percent relative align position of the text. When \code{justify_labels = 0.5}, this should not be needed to be set.
 #' @param use `r lifecycle::badge("deprecated")`. This variable is not used internally. Please remove it from your code.
 #' @param alignPercent,displayGrid `r lifecycle::badge("deprecated")`. Please use their snake-case counterparts.
-#' @param title title text to be displayed
+#' @param title title text to be displayed. Use \code{""} to omit the title and
+#'   its separator.
 #' @author Barret Schloerke
 #' @importFrom stats complete.cases cor
 #' @importFrom lifecycle deprecated
@@ -388,7 +389,8 @@ ggally_cor <- function(
 #'
 #' @param data data set using
 #' @param mapping aesthetics being used
-#' @param title title text to be displayed
+#' @param title title text to be displayed. Use \code{""} to omit the title and
+#'   its separator.
 #' @param text_fn function that takes in \code{x} and \code{y} and returns a text string
 #' @param na.rm logical value which determines if \code{NA} values are removed. If \code{TRUE}, no warning message will be displayed.
 #' @param display_grid if \code{TRUE}, display aligned panel grid lines. If \code{FALSE} (default), display a thin panel border.
@@ -496,6 +498,8 @@ ggally_statistic <- function(
   ymax <- max(yValNum, na.rm = TRUE)
   yrange <- c(ymin - 0.01 * (ymax - ymin), ymax + 0.01 * (ymax - ymin))
 
+  title_sep <- if (identical(unname(title), "")) "" else sep
+
   # if there is a color grouping...
   if (!is.null(colorData) && !inherits(colorData, "AsIs")) {
     cord <- data.frame(x = xData, y = yData, color = colorData) |>
@@ -524,7 +528,7 @@ ggally_statistic <- function(
     # title
     ggally_text_args <- append(
       list(
-        label = str_c(title, sep, text_fn(xVal, yVal)),
+        label = str_c(title, title_sep, text_fn(xVal, yVal)),
         mapping = mapping,
         xP = 0.5,
         yP = 0.9,
@@ -562,7 +566,7 @@ ggally_statistic <- function(
   } else {
     ggally_text_args <- append(
       list(
-        label = paste0(title, sep, text_fn(xVal, yVal), collapse = ""),
+        label = paste0(title, title_sep, text_fn(xVal, yVal), collapse = ""),
         mapping,
         xP = 0.5,
         yP = 0.5,
