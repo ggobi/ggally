@@ -479,3 +479,26 @@ test_that("columns containing only a single value do not cause an scaling error"
   expect_silent(ggparcoord(data = df3, columns = 1:4, scale = "robust"))
   expect_silent(ggparcoord(data = df3, columns = 1:4, scale = "std"))
 })
+
+
+test_that("ggparcoord preserves missing values when scaling constant columns", {
+  df <- data.frame(x = 1:4, y = c(5, NA, 5, NA))
+
+  for (scale in c("std", "robust", "uniminmax")) {
+    p <- ggparcoord(df, scale = scale)
+    expect_equal(as.character(unique(p$data$.ID)), c("1", "3"))
+    expect_equal(p$data$value[p$data$variable == "y"], c(1, 1))
+  }
+
+  p <- ggparcoord(df, missing = "min10")
+  expect_equal(p$data$value[p$data$variable == "y"], c(1, 0.9, 1, 0.9))
+})
+
+
+test_that("random imputation can draw from a single observed row", {
+  df <- data.frame(x = 1:4, y = c(NA, NA, NA, 7))
+
+  set.seed(123)
+  p <- ggparcoord(df, missing = "random")
+  expect_equal(p$data$value[p$data$variable == "y"], rep(1, 4))
+})
