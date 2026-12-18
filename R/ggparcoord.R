@@ -378,17 +378,18 @@ ggparcoord <- function(
     continuous <- sapply(x, is.numeric)
     if (any(continuous)) {
       if (type %in% c("sd", "robust", "range")) {
-        # indicating columns containing only one single value
-        singleVal <- sapply(x, function(col) {
-          if (length(unique(col)) == 1) {
-            TRUE
-          } else {
-            FALSE
-          }
-        })
-        ind <- continuous & !singleVal
+        # Keep missing observations for the selected missing-value handler.
+        n_values <- vapply(x, function(col) {
+          sum(!is.na(unique(col)))
+        }, integer(1))
+        ind <- continuous & n_values > 1L
         x[ind] <- lapply(x[ind], inner_rescaler_default, type = type, ...)
-        x[singleVal] <- 1
+        # Retain the existing fallback for entirely missing columns.
+        x[n_values == 0L] <- 1
+        singleVal <- n_values == 1L
+        x[singleVal] <- lapply(x[singleVal], function(col) {
+          ifelse(is.na(col), NA_real_, 1)
+        })
       } else {
         x[continuous] <- lapply(
           x[continuous],
@@ -457,8 +458,8 @@ ggparcoord <- function(
       },
       random = function(x) {
         num <- sum(is.na(x))
-        idx <- sample(which(!is.na(x)), num, replace = TRUE)
-        x[idx]
+        observed <- x[!is.na(x)]
+        observed[sample.int(length(observed), num, replace = TRUE)]
       }
     )
     missing_fn <- missingFns[[tolower(missing)]]
